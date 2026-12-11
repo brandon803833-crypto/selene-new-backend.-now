@@ -1,0 +1,48 @@
+/* Lunar — custom themes (custom-theme.js, docs/custom-themes.md).
+ * The colours come in as CSS variables on <html>; this file only paints the
+ * fixed background gallery from them and styles the editor. No images, no
+ * user CSS. Loaded after style.css so these win over the built-in themes. */
+
+:root[data-custom-theme] body { background: var(--bg); color: var(--text); }
+:root[data-custom-theme] .title { color: var(--text); }
+:root[data-custom-theme] .nebula-a { background: radial-gradient(circle, color-mix(in srgb, var(--accent) 42%, transparent), transparent 70%); }
+:root[data-custom-theme] .nebula-b { background: radial-gradient(circle, color-mix(in srgb, var(--accent2) 34%, transparent), transparent 70%); }
+
+/* Background gallery */
+:root[data-bg-preset="plain"] .nebula { display: none; }
+:root[data-bg-preset="aurora"] body {
+  background:
+    linear-gradient(170deg, color-mix(in srgb, var(--accent) 22%, transparent) 0%, transparent 38%),
+    linear-gradient(200deg, transparent 30%, color-mix(in srgb, var(--accent2) 16%, transparent) 55%, transparent 75%),
+    var(--bg);
+}
+:root[data-bg-preset="horizon"] body {
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 55%, color-mix(in srgb, var(--accent) 26%, var(--bg)) 100%);
+}
+:root[data-bg-preset="vignette"] body {
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--panel-solid) 70%, var(--bg)) 0%, var(--bg) 75%);
+}
+:root[data-bg-preset="dusk"] body {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 18%, var(--bg)) 0%, var(--bg) 45%, color-mix(in srgb, var(--accent2) 14%, var(--bg)) 100%);
+}
+:root[data-bg-preset="aurora"] .nebula,
+:root[data-bg-preset="horizon"] .nebula,
+:root[data-bg-preset="vignette"] .nebula,
+:root[data-bg-preset="dusk"] .nebula { opacity: 0.45; }
+
+/* Editor */
+.ct-editor { margin: 4px 0 12px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--panel); }
+.ct-editor > summary { cursor: pointer; font-weight: 600; }
+.ct-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; margin: 10px 0; }
+.ct-grid label { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.ct-grid input[type="color"] { width: 44px; height: 28px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: none; cursor: pointer; }
+.ct-presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.ct-presets button { border: 1px solid var(--line); background: var(--panel-solid); color: var(--text); border-radius: 8px; padding: 5px 10px; font-size: 12.5px; cursor: pointer; }
+.ct-presets button.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.ct-toggles { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; margin-bottom: 8px; }
+.ct-warn { margin: 6px 0; padding: 7px 10px; border-radius: 8px; font-size: 12.5px; border: 1px solid #f59e0b; color: var(--text); background: rgba(245, 158, 11, 0.12); }
+.ct-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+.ct-row input[type="text"] { flex: 1 1 220px; min-width: 0; font-family: ui-monospace, monospace; font-size: 12px; }
+.ct-msg { font-size: 12.5px; margin-top: 6px; color: #f59e0b; }
+.ct-msg.ok { color: var(--accent); }
+.ct-note { font-size: 12px; color: var(--muted); margin-top: 6px; }
