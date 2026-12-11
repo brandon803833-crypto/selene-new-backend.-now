@@ -1,0 +1,173 @@
+/* Selene — the proxy viewer's new tab page (public/assets/js/newtab.js).
+ * Images: public/assets/img/newtab/ (sources and licences: CREDITS.md there).
+ * They are backgrounds of elements inside #newtab, which stays display:none
+ * until a new tab shows, so a visit that never opens one doesn't load them. */
+
+.nt {
+  position: absolute; inset: 0; z-index: 1; overflow: hidden;
+  display: grid; place-items: center;
+  color: var(--text, #e8eaf6);
+  background:
+    radial-gradient(900px 520px at 72% 18%, rgba(99, 102, 241, 0.16), transparent 70%),
+    radial-gradient(700px 480px at 12% 85%, rgba(139, 92, 246, 0.12), transparent 70%),
+    radial-gradient(1200px 700px at 50% 40%, #0d0d2b 0%, var(--bg, #020205) 75%);
+  contain: strict;
+}
+.nt[hidden] { display: none; }
+
+.nt-sky, .nt-stars, .nt-twinkle { position: absolute; inset: 0; pointer-events: none; }
+.nt-stars { width: 100%; height: 100%; }
+/* A few brighter stars that breathe: opacity only, so the GPU does it. */
+.nt-twinkle {
+  background-image:
+    radial-gradient(1.6px 1.6px at 14% 22%, #fff, transparent),
+    radial-gradient(1.4px 1.4px at 38% 9%, #e0e7ff, transparent),
+    radial-gradient(1.8px 1.8px at 61% 31%, #fff, transparent),
+    radial-gradient(1.4px 1.4px at 86% 62%, #c7d2fe, transparent),
+    radial-gradient(1.6px 1.6px at 27% 71%, #fff, transparent),
+    radial-gradient(1.3px 1.3px at 93% 12%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 5% 48%, #e0e7ff, transparent);
+  animation: nt-twinkle 5s ease-in-out infinite alternate;
+  will-change: opacity;
+}
+@keyframes nt-twinkle { from { opacity: 0.25; } to { opacity: 1; } }
+
+/* ---- art: moonlit stone in the sky ---- */
+.nt-art { position: absolute; pointer-events: none; background: no-repeat center / contain; }
+.nt-medallion {
+  width: clamp(170px, 24vw, 330px); aspect-ratio: 1;
+  left: clamp(-40px, 3vw, 60px); top: 50%; transform: translateY(-58%);
+  opacity: 0.5;
+  filter: drop-shadow(0 0 30px rgba(165, 180, 252, 0.18));
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 55%, transparent 72%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 55%, transparent 72%);
+}
+.nt-art-clipeus { background-image: url("/assets/img/newtab/selene-clipeus.webp?v=1"); }
+.nt-art-terracotta { background-image: url("/assets/img/newtab/selene-terracotta.webp?v=1"); }
+.nt-frieze {
+  left: 50%; bottom: -2%; transform: translateX(-50%);
+  height: min(46%, 510px); aspect-ratio: 1200 / 554; max-width: 98%;
+  background-image: url("/assets/img/newtab/selene-chariot.webp?v=1");
+  background-position: center bottom;
+  opacity: 0.3;
+  /* fades out upwards and at both ends, into the sky */
+  -webkit-mask-image: radial-gradient(ellipse 50% 100% at 50% 100%, #000 50%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 100% at 50% 100%, #000 50%, transparent 100%);
+}
+
+/* ---- the moon, with tonight's phase drawn over it ---- */
+.nt-moon {
+  position: absolute; pointer-events: none;
+  width: clamp(130px, 22vw, 290px); aspect-ratio: 1;
+  right: clamp(16px, 7vw, 120px); top: clamp(16px, 7vh, 70px);
+  border-radius: 50%;
+  background: url("/assets/img/newtab/moon.webp?v=1") no-repeat center / 100% 100%;
+  box-shadow: 0 0 60px 10px rgba(199, 210, 254, 0.14), 0 0 160px 40px rgba(129, 140, 248, 0.1);
+}
+.nt-moon-shadow { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); }
+.nt-moon-shadow path { fill: #04051a; fill-opacity: 0.9; }
+
+/* ---- centre column ---- */
+.nt-main {
+  position: relative; z-index: 1;
+  width: min(620px, calc(100% - 32px));
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  margin-top: -3vh;
+}
+.nt-wordmark { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 6px; }
+.nt-wordmark-text {
+  font-family: "Selene Caps", "Marcellus", "Trajan Pro", Georgia, "Times New Roman", serif;
+  font-size: clamp(30px, 5.2vw, 52px); letter-spacing: 0.22em; text-transform: uppercase; line-height: 1;
+  padding-left: 0.22em; /* balances the letter-spacing after the last letter */
+  color: #eef0ff;
+  text-shadow: 0 0 28px rgba(165, 180, 252, 0.35);
+}
+.nt-crest { width: 120px; height: 16px; overflow: visible; }
+.nt-crest-line { stroke: rgba(199, 210, 254, 0.45); stroke-width: 1; fill: none; }
+.nt-crest-moon { fill: #e0e7ff; }
+.nt-clock {
+  font-size: clamp(40px, 7vw, 66px); font-weight: 200; letter-spacing: -0.02em; line-height: 1.05;
+  margin-top: 10px; font-variant-numeric: tabular-nums;
+}
+.nt-date { color: var(--muted, #9ca3c7); font-size: 13px; letter-spacing: 0.04em; margin: 4px 0 22px; }
+
+.nt-search {
+  width: 100%; display: flex; align-items: center; gap: 6px;
+  background: rgba(8, 9, 28, 0.72); border: 1px solid rgba(165, 180, 252, 0.22); border-radius: 99px;
+  padding: 5px 6px 5px 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.nt-search:focus-within { border-color: var(--accent, #a5b4fc); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45), 0 0 0 3px rgba(165, 180, 252, 0.15); }
+.nt-search input {
+  flex: 1; min-width: 0; background: none; border: 0; outline: 0;
+  color: var(--text, #e8eaf6); font: inherit; font-size: 15px; padding: 9px 0;
+}
+.nt-search input::placeholder { color: rgba(199, 210, 254, 0.45); }
+.nt-go {
+  width: 38px; height: 38px; flex: none; display: grid; place-items: center;
+  border: 0; border-radius: 50%; background: var(--accent2, #6366f1); color: #fff; cursor: pointer;
+}
+.nt-go:hover { filter: brightness(1.12); }
+.nt-go svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+
+.nt-tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+.nt-tiles[hidden] { display: none; }
+.nt-tile {
+  position: relative; width: 92px; padding: 12px 6px 9px;
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+  background: rgba(10, 11, 34, 0.55); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 14px;
+  color: var(--text, #e8eaf6); cursor: pointer; font: inherit;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.nt-tile:hover, .nt-tile:focus-visible { background: rgba(99, 102, 241, 0.16); border-color: rgba(165, 180, 252, 0.35); transform: translateY(-2px); outline: none; }
+.nt-tile-badge {
+  width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  font-weight: 700; font-size: 15px; color: #fff;
+  background: radial-gradient(circle at 35% 30%, hsl(var(--tile-hue, 230) 70% 66%), hsl(var(--tile-hue, 230) 55% 34%));
+  box-shadow: 0 0 14px hsl(var(--tile-hue, 230) 70% 50% / 0.35);
+}
+.nt-tile-label { font-size: 11.5px; color: var(--muted, #b4bad8); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nt-tile-star { position: absolute; top: 5px; right: 8px; font-size: 10px; color: #fde68a; opacity: 0.8; }
+
+.nt-credits {
+  position: absolute; z-index: 1; left: 14px; bottom: 10px; max-width: min(520px, calc(100% - 28px));
+  font-size: 11.5px; color: rgba(199, 210, 254, 0.55);
+}
+.nt-credits summary { cursor: pointer; list-style: none; padding: 4px 6px; border-radius: 6px; width: max-content; }
+.nt-credits summary::-webkit-details-marker { display: none; }
+.nt-credits summary::before { content: "ⓘ "; }
+.nt-credits summary:hover, .nt-credits[open] summary { color: var(--text, #e8eaf6); }
+.nt-credits ul {
+  list-style: none; margin: 0 0 6px; padding: 10px 12px; display: grid; gap: 6px;
+  background: rgba(6, 7, 22, 0.92); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px;
+}
+.nt-credits[open] { display: flex; flex-direction: column-reverse; }
+.nt-credit-link {
+  background: none; border: 0; padding: 0; text-align: left; cursor: pointer;
+  color: var(--accent, #a5b4fc); font: inherit;
+}
+.nt-credit-link:hover { text-decoration: underline; }
+
+/* ---- smaller viewers (Chromebooks with the side rails, phones) ---- */
+@media (max-height: 640px) {
+  .nt-main { margin-top: 0; }
+  .nt-wordmark { display: none; }
+  .nt-date { margin-bottom: 14px; }
+  .nt-tiles { margin-top: 14px; }
+}
+@media (max-width: 860px) {
+  .nt-medallion { display: none; }
+  .nt-moon { opacity: 0.85; }
+}
+@media (max-width: 560px) {
+  .nt-moon { width: 110px; right: 12px; top: 12px; }
+  .nt-tile { width: 78px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nt-twinkle { animation: none; opacity: 0.7; }
+  .nt-tile, .nt-search { transition: none; }
+  .nt-tile:hover, .nt-tile:focus-visible { transform: none; }
+}
+:root[data-perf-stars="off"] .nt-twinkle { animation: none; opacity: 0.6; }
